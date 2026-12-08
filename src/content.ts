@@ -68,7 +68,7 @@ export const projects: Project[] = [
   {
     slug: 'smart-tatami',
     contribution: 'velostat sensor array and custom pcb design in altium.',
-    image: '/smart-tatami-pcb-3d-transparent.png',
+    image: '/smart-tatami-enclosure-thumb.png',
     photoGroups: [
       {
         afterParagraph: 3,
