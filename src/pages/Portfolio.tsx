@@ -40,7 +40,7 @@ const entries: PortfolioEntry[] = [
     detailsHref: '/work/spyder-controls',
   },
   {
-    ...existingProject('smart-tatami', ['electrical'], 'undergraduate research at the university of waterloo: a pressure-sensing judo mat that measures contact location and relative force during throws. i’m developing the velostat sensor array and a custom altium pcb for scanning and reading the sensors.'),
+    ...existingProject('smart-tatami', ['electrical'], 'undergraduate research at the university of waterloo: a pressure-sensing judo mat that measures contact location and relative force during throws. i’m developing the velostat sensor array and designed the custom altium pcb that scans and reads it. i also designed a 3d printed enclosure so the board can sit on the floor next to the mat.'),
     gallery: 'schematics',
     photoGroups: projects.find((project) => project.slug === 'smart-tatami')!.photoGroups!.filter((group) => group.layout === 'pcb'),
   },

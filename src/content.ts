@@ -74,8 +74,10 @@ export const projects: Project[] = [
         afterParagraph: 3,
         layout: 'pcb',
         photos: [
-          { src: '/smart-tatami-pcb-3d-transparent.png', alt: '3D view of the Smart Tatami PCB with a Raspberry Pi Pico, terminal blocks, and sensor circuitry.', caption: '3d board view', width: 948, height: 1146 },
-          { src: '/smart-tatami-pcb-layout-transparent.png', alt: 'Smart Tatami PCB layout showing copper routing, component footprints, and the board outline in Altium.', caption: 'pcb layout and routing', width: 943, height: 1152 },
+          { src: '/smart-tatami-pcb-3d-transparent.png', alt: '3D view of the Smart Tatami PCB with a Raspberry Pi Pico, terminal blocks, and sensor circuitry.', caption: '3d board view', width: 948, height: 1146, maxWidth: 270 },
+          { src: '/smart-tatami-pcb-layout-transparent.png', alt: 'Smart Tatami PCB layout showing copper routing, component footprints, and the board outline in Altium.', caption: 'pcb layout and routing', width: 943, height: 1152, maxWidth: 270 },
+          { src: '/smart-tatami-enclosure-transparent.png', alt: 'White 3D printed L-shaped enclosure for the Smart Tatami PCB, with wire slots on the side and labelled lid openings.', caption: '3d printed enclosure', width: 1082, height: 652 },
+          { src: '/smart-tatami-enclosure-open-transparent.png', alt: 'Exploded view of the Smart Tatami enclosure with the lid lifted off the PCB inside the base.', caption: 'pcb inside the enclosure', width: 1100, height: 1024 },
         ],
       },
       ...researchPhotos,
