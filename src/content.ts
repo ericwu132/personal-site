@@ -18,6 +18,8 @@ export type Project = {
   image?: string
   /** YouTube *embed* URL. Takes the place of `image` on the detail page. */
   video?: string
+  /** 4:3 tile for the projects grid. `line` is a matching line drawing shown on hover. */
+  tile?: { src: string; line?: string; fit?: 'contain' | 'cover' }
   /** Collaborators, write-ups, repos — anything worth linking beside the prose. */
   links?: Link[]
   body: (string | (string | Link)[])[]
@@ -67,6 +69,7 @@ export const researchPhotos: NonNullable<Entry['photoGroups']> = [{
 export const projects: Project[] = [
   {
     slug: 'smart-tatami',
+    tile: { src: '/tiles/smart-tatami.webp', line: '/tiles/smart-tatami-line.webp', fit: 'contain' },
     contribution: 'velostat sensor array and custom pcb design in altium.',
     image: '/smart-tatami-enclosure-thumb.png',
     photoGroups: [
@@ -94,6 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'omni-assist',
+    tile: { src: '/tiles/omni-assist.webp', line: '/tiles/omni-assist-line.webp', fit: 'contain' },
     contribution: 'wheel hubs, motor mounts, and ratcheting clamps in solidworks; motor electronics and frame assembly.',
     category: 'electromechanical',
     devpostUrl: 'https://devpost.com/software/omni-assist',
@@ -146,6 +150,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'arduino-arcade-machine',
+    tile: { src: '/tiles/arcade-machine.webp', line: '/tiles/arcade-machine-line.webp', fit: 'contain' },
     contribution: 'sensor and motor mounts in solidworks, plus wiring and programming the dispensing door.',
     category: 'electromechanical',
     devpostUrl: 'https://devpost.com/software/skee-bidi',
@@ -167,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'vex-robotics',
+    tile: { src: '/tiles/vex-robotics.webp', line: '/tiles/vex-robotics-line.webp', fit: 'contain' },
     contribution: 'robot cad in fusion 360, custom laser-cut parts, and tightly packaged odometry pods.',
     blurb: 'robot CAD and mechanical design. provincial champions and worlds competitors in 2024.',
     title: 'vex robotics',

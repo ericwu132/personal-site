@@ -1,8 +1,8 @@
 import PageHeader from '../components/PageHeader'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Thumb from '../components/Thumb'
 import { projects } from '../content'
+import { displayImage } from '../media'
 
 const filters = ['electromechanical', 'software'] as const
 
@@ -25,20 +25,30 @@ export default function Projects() {
       </div>
       <p className="visually-hidden" role="status">{visibleProjects.length} projects shown</p>
 
-      <ul className="cards" id="project-list">
-        {visibleProjects.map((project) => (
-          <li key={project.slug}>
-            <Link className="card" to={`/projects/${project.slug}`}>
-              <Thumb src={project.image} alt={project.title} />
-              <div className="card-text">
-                <h2>
-                  {project.title} <span className="meta">{project.year}</span>
-                </h2>
-                <p>{project.blurb}</p>
-              </div>
-            </Link>
-          </li>
-        ))}
+      <ul className="project-grid" id="project-list">
+        {visibleProjects.map((project) => {
+          const tile = project.tile ?? (project.image ? { src: displayImage(project.image) } : undefined)
+          return (
+            <li key={project.slug}>
+              <Link className={`project-tile${tile?.line ? ' project-tile--line' : ''}`} to={`/projects/${project.slug}`}>
+                <div className={`project-tile-media${tile?.fit === 'contain' ? ' project-tile-media--contain' : ''}`}>
+                  {tile ? (
+                    <>
+                      <img className="project-tile-color" src={tile.src} alt={project.title} loading="lazy" decoding="async" />
+                      {tile.line && <img className="project-tile-drawing" src={tile.line} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+                    </>
+                  ) : null}
+                </div>
+                <div className="project-tile-text">
+                  <h2>
+                    {project.title} <span className="meta">{project.year}</span>
+                  </h2>
+                  <p>{project.blurb}</p>
+                </div>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </main>
   )

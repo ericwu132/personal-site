@@ -22,7 +22,7 @@ type PortfolioEntry = {
   compact?: boolean
   photos?: Photo[]
   detailsHref?: string
-  gallery?: 'schematics' | 'uwfe' | 'blender' | 'watonomous'
+  gallery?: 'schematics' | 'uwfe' | 'blender'
 }
 
 function existingProject(slug: string, categories: Category[], blurb?: string): PortfolioEntry {
@@ -45,21 +45,6 @@ const entries: PortfolioEntry[] = [
     photoGroups: projects.find((project) => project.slug === 'smart-tatami')!.photoGroups!.filter((group) => group.layout === 'pcb'),
   },
   existingProject('omni-assist', ['mechanical', 'electrical'], 'an autonomous wheelchair attachment built at YHack. i designed the wheel hubs, motor mounts, and ratcheting clamps in solidworks, and assembled the motor electronics and aluminium frame. 1st in hardware and best use of viam.'),
-  {
-    slug: 'watonomous',
-    title: 'watonomous humanoid',
-    categories: ['mechanical'],
-    blurb: 'mechanical design for watonomous\'s bipedal humanoid. i designed and prototyped simplified cnc leg linkages in solidworks and onshape, reducing part count by 66%. i also evaluated bearings and spacers for the leg joints, considering loads, rpm limits, and fit tolerances for dynamic walking.',
-    detailsHref: '/work/watonomous',
-    gallery: 'watonomous',
-    photoGroups: [{
-      afterParagraph: 0,
-      photos: [
-        { src: '/watonomous-leg-linkage.png', alt: 'CAD model of the WATonomous humanoid leg linkage assembly, showing its links, joints, and mounting points.', caption: 'leg linkage assembly.', width: 980, height: 425, maxWidth: 620 },
-        { src: '/watonomous-humanoid-legs.png', alt: 'CAD model of the paired WATonomous humanoid legs with articulated joints and feet.', caption: 'bipedal humanoid legs.', width: 450, height: 769, maxWidth: 270 },
-      ],
-    }],
-  },
   {
     slug: 'kitchenbot',
     title: 'kitchenbot',
@@ -160,11 +145,11 @@ export default function Portfolio() {
   const visible = entries.filter((entry) => inTab(entry, shown))
   if (shown === 'electromechanical') {
     // Mix the mechanical and electrical rankings, showing each project once.
-    const order = ['omni-assist', 'smart-tatami', 'watonomous', 'midnight-sun', 'kitchenbot', 'vex-robotics', 'waterloo-formula-electric', 'spyder-controls']
+    const order = ['omni-assist', 'smart-tatami', 'midnight-sun', 'kitchenbot', 'vex-robotics', 'waterloo-formula-electric', 'spyder-controls']
     visible.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
   }
   if (shown === 'mechanical') {
-    const order = ['omni-assist', 'watonomous', 'kitchenbot', 'vex-robotics', 'waterloo-formula-electric', 'spyder-controls']
+    const order = ['omni-assist', 'kitchenbot', 'vex-robotics', 'waterloo-formula-electric', 'spyder-controls']
     visible.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
   }
   if (shown === 'electrical') {

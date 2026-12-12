@@ -611,6 +611,82 @@ body {
   color: var(--ink-soft);
 }
 
+/* ------------------------------------------------------- projects grid */
+
+/* Product-style tiles: the render or photo sits on a pale card, and on hover
+   it fades into a matching line drawing. */
+:root { --tile: #ecebe4; }
+:root[data-theme='cream'] { --tile: #f1efe7; }
+:root[data-theme='white'] { --tile: #f2f2f0; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 2.25rem) clamp(1rem, 3vw, 1.5rem);
+}
+
+@media (max-width: 34rem) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.project-tile { display: block; color: inherit; text-decoration: none; }
+.project-tile:focus-visible { outline: none; }
+.project-tile:focus-visible .project-tile-media { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.project-tile-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--tile);
+}
+
+.project-tile-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: opacity 600ms ease, transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-tile-media--contain img { object-fit: contain; }
+
+.project-tile-drawing {
+  opacity: 0;
+  background: var(--tile);
+}
+
+.project-tile:hover .project-tile-media img,
+.project-tile:focus-visible .project-tile-media img { transform: scale(1); }
+
+.project-tile--line:hover .project-tile-color,
+.project-tile--line:focus-visible .project-tile-color { opacity: 0; }
+
+.project-tile:hover .project-tile-drawing,
+.project-tile:focus-visible .project-tile-drawing { opacity: 1; }
+
+.project-tile-text { padding-top: 0.85rem; }
+
+.project-tile h2 {
+  display: inline;
+  font-size: clamp(1.1rem, 4vw, 1.25rem);
+  font-weight: 400;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.project-tile:hover h2,
+.project-tile:focus-visible h2 { border-bottom-color: var(--accent); }
+
+.project-tile p {
+  margin-top: 0.4rem;
+  font-size: clamp(0.95rem, 3.4vw, 1.02rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
 /* ------------------------------------------------ image slots and prose */
 
 .work-entry { display: block; color: inherit; text-decoration: none; border-top: 1px solid var(--rule); padding: 1.5rem 0 0; }
@@ -751,10 +827,8 @@ body {
   .portfolio-project--schematics .project-gallery--pcb { grid-template-columns: minmax(0, 1fr); max-width: 400px; }
 }
 .portfolio-project--uwfe .project-gallery img { max-height: 20rem; object-fit: contain; }
-.portfolio-project--blender .project-gallery,
-.portfolio-project--watonomous .project-gallery { display: grid; columns: auto; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: none; }
-.portfolio-project--blender .project-gallery figure,
-.portfolio-project--watonomous .project-gallery figure { min-width: 0; margin: 0; }
+.portfolio-project--blender .project-gallery { display: grid; columns: auto; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: none; }
+.portfolio-project--blender .project-gallery figure { min-width: 0; margin: 0; }
 @media (max-width: 480px) {
   .portfolio-project--uwfe .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
