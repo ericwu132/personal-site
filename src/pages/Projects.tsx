@@ -26,29 +26,21 @@ export default function Projects() {
       <p className="visually-hidden" role="status">{visibleProjects.length} projects shown</p>
 
       <ul className="project-grid" id="project-list">
-        {visibleProjects.map((project) => {
-          const tile = project.tile ?? (project.image ? { src: displayImage(project.image) } : undefined)
-          return (
-            <li key={project.slug}>
-              <Link className={`project-tile${tile?.line ? ' project-tile--line' : ''}`} to={`/projects/${project.slug}`}>
-                <div className={`project-tile-media${tile?.fit === 'contain' ? ' project-tile-media--contain' : ''}`}>
-                  {tile ? (
-                    <>
-                      <img className="project-tile-color" src={tile.src} alt={project.title} loading="lazy" decoding="async" />
-                      {tile.line && <img className="project-tile-drawing" src={tile.line} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
-                    </>
-                  ) : null}
-                </div>
-                <div className="project-tile-text">
-                  <h2>
-                    {project.title} <span className="meta">{project.year}</span>
-                  </h2>
-                  <p>{project.blurb}</p>
-                </div>
-              </Link>
-            </li>
-          )
-        })}
+        {visibleProjects.map((project) => (
+          <li key={project.slug}>
+            <Link className="project-tile" to={`/projects/${project.slug}`}>
+              <div className="project-tile-media">
+                {project.image && <img src={displayImage(project.image)} alt={project.title} loading="lazy" decoding="async" />}
+              </div>
+              <div className="project-tile-text">
+                <h2>
+                  {project.title} <span className="meta">{project.year}</span>
+                </h2>
+                <p>{project.blurb}</p>
+              </div>
+            </Link>
+          </li>
+        ))}
       </ul>
     </main>
   )

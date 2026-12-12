@@ -648,24 +648,11 @@ body {
   height: 100%;
   object-fit: cover;
   transform: scale(1.04);
-  transition: opacity 600ms ease, transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.project-tile-media--contain img { object-fit: contain; }
-
-.project-tile-drawing {
-  opacity: 0;
-  background: var(--tile);
+  transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project-tile:hover .project-tile-media img,
 .project-tile:focus-visible .project-tile-media img { transform: scale(1); }
-
-.project-tile--line:hover .project-tile-color,
-.project-tile--line:focus-visible .project-tile-color { opacity: 0; }
-
-.project-tile:hover .project-tile-drawing,
-.project-tile:focus-visible .project-tile-drawing { opacity: 1; }
 
 .project-tile-text { padding-top: 0.85rem; }
 
